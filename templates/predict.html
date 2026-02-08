@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Loan Approval Prediction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .result-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: none;
+        }
+        .result-section.show {
+            display: block;
+        }
+        .result-title {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .result-box {
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .result-approved {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result-rejected {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Bank Loan Approval Prediction</h1>
+        
+        <form method="POST" action="{{ url_for('predict') }}">
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" required min="18" max="100">
+            </div>
+            
+            <div class="form-group">
+                <label for="experience">Experience (years)</label>
+                <input type="number" id="experience" name="experience" required min="0" max="50">
+            </div>
+            
+            <div class="form-group">
+                <label for="income">Income (Annual)</label>
+                <input type="number" id="income" name="income" required min="0" step="1">
+            </div>
+            
+            <div class="form-group">
+                <label for="family_members">Number of Family Members</label>
+                <input type="number" id="family_members" name="family_members" required min="1" max="10">
+            </div>
+            
+            <div class="form-group">
+                <label for="credit_score">Credit Score Average</label>
+                <input type="text" id="credit_score" name="credit_score" required >
+            </div>
+            
+            <div class="form-group">
+                <label for="education">Education</label>
+                
+                    <input type="number" id="education" name="education" required min="1" max="3">
+            </div>
+            
+            <div class="form-group">
+                <label for="mortgage">Mortgage Amount</label>
+                <input type="number" id="mortgage" name="mortgage" required min="0" step="1">
+            </div>
+            
+            <div class="form-group">
+                <label for="security_account">Security Account</label>
+                <select id="security_account" name="security_account" required>
+                    <option value="">-- Select --</option>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="cd_account">CD Account</label>
+                <select id="cd_account" name="cd_account" required>
+                    <option value="">-- Select --</option>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="online_banking">Online Banking</label>
+                <select id="online_banking" name="online_banking" required>
+                    <option value="">-- Select --</option>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="credit_cards">Number of Credit Cards</label>
+                <input type="number" id="credit_cards" name="credit_cards" required min="0" max="20">
+            </div>
+            
+            <button type="submit">Predict Loan Approval</button>
+        </form>
+        
+        {% if results %}
+        <div class="result-section show">
+            <div class="result-title">Prediction Result</div>
+            <div class="result-box {% if results == 'Approved' %}result-approved{% else %}result-rejected{% endif %}">
+                Loan {{ results }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
